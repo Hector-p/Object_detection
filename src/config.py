@@ -1,0 +1,26 @@
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_DIR = BASE_DIR / "models"
+OUTPUT_DIR = BASE_DIR / "output"
+
+LOCAL_MODEL_PATH = MODEL_DIR / "yolo11n.pt"
+YOLO_MODEL = str(LOCAL_MODEL_PATH) if LOCAL_MODEL_PATH.exists() else "yolo11n.pt"
+DEFAULT_CONFIDENCE = 0.35
+DEFAULT_MAX_DETECTIONS = 25
+
+# Shape detection parameters
+MIN_CONTOUR_AREA = 700
+GAUSSIAN_BLUR_KERNEL = (5, 5)
+THRESHOLD_VALUE = 120
+THRESHOLD_MAX = 255
+APPROX_EPSILON_FACTOR = 0.04
+
+# Drawing
+FONT = 0  # cv2.FONT_HERSHEY_SIMPLEX
+FONT_SCALE = 0.6
+FONT_THICKNESS = 2
+BOX_THICKNESS = 2
+TEXT_OFFSET = 10
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
